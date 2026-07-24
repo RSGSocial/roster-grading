@@ -1,0 +1,610 @@
+<title>Roster Grading Exercise</title>
+<style>
+  :root {
+    --ink: #141414;
+    --ground: #fafaf8;
+    --panel: #ffffff;
+    --line: #e2e0db;
+    --line-strong: #cbc8c1;
+    --muted: #6f6c65;
+    --muted-soft: #9a968d;
+    --accent: #c41e28;
+    --accent-ink: #ffffff;
+    --a-tint: #e7f2ea;
+    --a-ink: #1f7a46;
+    --c-tint: #fbe9e9;
+    --c-ink: #b02631;
+    --b-tint: #f4efe4;
+    --b-ink: #8a6d1f;
+    --focus: #c41e28;
+    --shadow: 0 1px 2px rgba(20,20,20,.05), 0 8px 24px rgba(20,20,20,.06);
+    --radius: 6px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f2f0ec;
+      --ground: #16161a;
+      --panel: #1e1e23;
+      --line: #33333b;
+      --line-strong: #45454f;
+      --muted: #a5a29b;
+      --muted-soft: #75727b;
+      --accent: #ff5a63;
+      --accent-ink: #16161a;
+      --a-tint: #17352a;
+      --a-ink: #6bd6a0;
+      --c-tint: #3a1f22;
+      --c-ink: #ff8a92;
+      --b-tint: #332e20;
+      --b-ink: #e0c574;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #f2f0ec; --ground: #16161a; --panel: #1e1e23; --line: #33333b;
+    --line-strong: #45454f; --muted: #a5a29b; --muted-soft: #75727b; --accent: #ff5a63;
+    --accent-ink: #16161a; --a-tint: #17352a; --a-ink: #6bd6a0; --c-tint: #3a1f22;
+    --c-ink: #ff8a92; --b-tint: #332e20; --b-ink: #e0c574;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"] {
+    --ink: #141414; --ground: #fafaf8; --panel: #ffffff; --line: #e2e0db;
+    --line-strong: #cbc8c1; --muted: #6f6c65; --muted-soft: #9a968d; --accent: #c41e28;
+    --accent-ink: #ffffff; --a-tint: #e7f2ea; --a-ink: #1f7a46; --c-tint: #fbe9e9;
+    --c-ink: #b02631; --b-tint: #f4efe4; --b-ink: #8a6d1f;
+    --shadow: 0 1px 2px rgba(20,20,20,.05), 0 8px 24px rgba(20,20,20,.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  /* ---- Header band ---- */
+  .masthead {
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  :root[data-theme="dark"] .masthead,
+  .masthead { background: #141414; }
+  @media (prefers-color-scheme: dark) { .masthead { background: #0e0e11; } }
+  :root[data-theme="dark"] .masthead { background: #0e0e11; }
+  :root[data-theme="light"] .masthead { background: #141414; }
+
+  .masthead h1 {
+    margin: 0;
+    font-size: clamp(26px, 4.2vw, 42px);
+    font-weight: 800;
+    letter-spacing: -.015em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .masthead p {
+    margin: 10px 0 0;
+    color: #b9b6af;
+    font-style: italic;
+    font-size: 15px;
+    max-width: 60ch;
+  }
+  .mark {
+    position: absolute;
+    top: 50%;
+    right: 26px;
+    transform: translateY(-50%);
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: grid; place-items: center;
+  }
+  .mark::after {
+    content: "";
+    width: 15px; height: 15px;
+    background: #fff;
+    border-radius: 2px 60% 60% 60%;
+    transform: rotate(45deg);
+  }
+  @media (max-width: 560px) { .mark { display: none; } }
+
+  .instructions {
+    margin: 18px 2px 22px;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 92ch;
+  }
+  .instructions strong { color: var(--ink); font-weight: 700; }
+
+  /* ---- Identity bar ---- */
+  .identity {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 2px 22px;
+  }
+  @media (max-width: 560px) { .identity { grid-template-columns: 1fr; } }
+  .identity label {
+    display: block;
+    font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-bottom: 6px;
+  }
+  .identity input {
+    width: 100%; font: inherit; font-size: 15px; font-weight: 600;
+    color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-bottom: 2px solid var(--accent);
+    border-radius: var(--radius); padding: 10px 12px; outline: none;
+    box-shadow: var(--shadow);
+  }
+  .identity input::placeholder { color: var(--muted-soft); font-weight: 400; }
+  .identity input:focus { border-color: var(--accent); }
+
+  /* ---- Legend ---- */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 720px) { .legend { grid-template-columns: 1fr; } }
+  .legend .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+  .legend .badge {
+    flex: none;
+    width: 34px; height: 34px;
+    border-radius: var(--radius);
+    display: grid; place-items: center;
+    font-weight: 800;
+    font-size: 20px;
+    background: var(--ink);
+    color: #fff;
+  }
+  @media (prefers-color-scheme: dark) { .legend .badge { background:#000; color:var(--ink);} }
+  :root[data-theme="dark"] .legend .badge { background:#000; color: var(--ink); }
+  :root[data-theme="light"] .legend .badge { background: var(--ink); color:#fff; }
+  .legend .txt { font-size: 13px; color: var(--muted); }
+  .legend .txt b { color: var(--ink); display: block; font-size: 13.5px; margin-bottom: 1px; font-weight: 700; }
+
+  /* ---- Toolbar ---- */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .toolbar .spacer { flex: 1; }
+  button.btn {
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background .12s, border-color .12s, transform .05s;
+  }
+  button.btn:hover { border-color: var(--accent); }
+  button.btn:active { transform: translateY(1px); }
+  button.btn.primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  button.btn.primary:hover { filter: brightness(1.05); }
+  .saved-note { font-size: 12.5px; color: var(--muted-soft); }
+
+  /* ---- Table ---- */
+  .table-scroll { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+  table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  thead th {
+    background: var(--ink);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 12px 12px;
+    white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark){ thead th { background:#000; color:var(--ink);} }
+  :root[data-theme="dark"] thead th { background:#000; color: var(--ink); }
+  :root[data-theme="light"] thead th { background: var(--ink); color:#fff; }
+
+  tbody td {
+    border-bottom: 1px solid var(--line);
+    padding: 0;
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .col-num { width: 44px; text-align: center; color: var(--muted); font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .col-grade { width: 168px; }
+  .col-del { width: 40px; }
+
+  input.cell, textarea.cell {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    padding: 12px 12px;
+    resize: none;
+    outline: none;
+  }
+  textarea.cell { line-height: 1.4; min-height: 44px; overflow: hidden; }
+  input.cell::placeholder, textarea.cell::placeholder { color: var(--muted-soft); }
+  input.cell:focus, textarea.cell:focus { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  td.disabled-cell { background: repeating-linear-gradient(45deg, transparent, transparent 7px, color-mix(in srgb, var(--line) 55%, transparent) 7px, color-mix(in srgb, var(--line) 55%, transparent) 8px); }
+  td.disabled-cell textarea { display: none; }
+
+  /* grade selector */
+  .grades { display: flex; gap: 6px; padding: 9px 12px; }
+  .grade {
+    flex: 1;
+    font: inherit;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1;
+    padding: 9px 0;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 5px;
+    background: var(--panel);
+    color: var(--muted-soft);
+    cursor: pointer;
+    transition: all .12s;
+  }
+  .grade:hover { border-color: var(--ink); color: var(--ink); }
+  .grade[aria-pressed="true"][data-g="A"] { background: var(--a-tint); color: var(--a-ink); border-color: var(--a-ink); }
+  .grade[aria-pressed="true"][data-g="B"] { background: var(--b-tint); color: var(--b-ink); border-color: var(--b-ink); }
+  .grade[aria-pressed="true"][data-g="C"] { background: var(--c-tint); color: var(--c-ink); border-color: var(--c-ink); }
+
+  .del-btn {
+    border: none; background: transparent; cursor: pointer;
+    color: var(--muted-soft); font-size: 17px; line-height: 1;
+    width: 100%; padding: 12px 6px; border-radius: 5px;
+    transition: color .12s;
+  }
+  .del-btn:hover { color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-radius: 3px; }
+
+  /* ---- Tally ---- */
+  .tally {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+  }
+  @media (max-width: 720px) { .tally { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .stat .label { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .stat .value { font-size: 34px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1; }
+  .stat.a .value { color: var(--a-ink); }
+  .stat.b .value { color: var(--b-ink); }
+  .stat.c .value { color: var(--c-ink); }
+  .stat.pct { background: var(--ink); border-color: var(--ink); }
+  .stat.pct .label { color: #b9b6af; }
+  .stat.pct .value { color: #fff; }
+  @media (prefers-color-scheme: dark){ .stat.pct{background:#000;} .stat.pct .value{color:var(--ink);} }
+  :root[data-theme="dark"] .stat.pct { background:#000; }
+  :root[data-theme="dark"] .stat.pct .value { color: var(--ink); }
+  :root[data-theme="light"] .stat.pct { background: var(--ink); }
+  :root[data-theme="light"] .stat.pct .value { color:#fff; }
+  .stat.pct .bar {
+    margin-top: 12px; height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,.15); overflow: hidden;
+  }
+  .stat.pct .bar > i { display:block; height:100%; background: var(--accent); width:0; transition: width .3s ease; }
+
+  footer.note { margin-top: 26px; color: var(--muted-soft); font-size: 12.5px; text-align: center; }
+
+  @media print {
+    .toolbar, .del-btn, .col-del, footer.note, .mark { display: none !important; }
+    body { background: #fff; font-size: 12px; }
+    .wrap { padding: 0; max-width: none; }
+    .masthead, .legend .card, .stat, .table-scroll, table { box-shadow: none; }
+    .grade { border-color: #999; }
+    table { min-width: 0; }
+    input.cell:focus, textarea.cell:focus { background: transparent; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <h1>Roster Grading Exercise</h1>
+    <p>Assign every team member a letter grade — A, B, or C — based on the last 90 days.</p>
+    <div class="mark" aria-hidden="true"></div>
+  </header>
+
+  <p class="instructions">
+    List every team member with potential. Assign each a letter grade based on the last 90 days.
+    For every <strong>B and C</strong>, write what they're lacking and the next step.
+  </p>
+
+  <div class="legend">
+    <div class="card"><span class="badge">A</span><span class="txt"><b>A Player</b>Role obsessed. Raises the team. Improves systems.</span></div>
+    <div class="card"><span class="badge">B</span><span class="txt"><b>B Player</b>Reliable. Needs direction. Maintains systems.</span></div>
+    <div class="card"><span class="badge">C</span><span class="txt"><b>C Player</b>Misses expectations. Drains leadership time.</span></div>
+  </div>
+
+  <div class="identity">
+    <div>
+      <label for="deptField">Department</label>
+      <input type="text" id="deptField" placeholder="e.g. Content, Design, Recruiting…" autocomplete="off">
+    </div>
+    <div>
+      <label for="tlField">Team Lead (your name)</label>
+      <input type="text" id="tlField" placeholder="Who's grading this roster?" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn primary" id="addRow">+ Add team member</button>
+    <button class="btn" id="printBtn">Save as PDF / Print</button>
+    <button class="btn" id="csvBtn">Export &amp; send back (CSV)</button>
+    <span class="spacer"></span>
+    <span class="saved-note" id="savedNote">Autosaved to this browser</span>
+    <button class="btn" id="clearBtn">Clear all</button>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-num">#</th>
+          <th>Name</th>
+          <th>Role</th>
+          <th class="col-grade">Grade</th>
+          <th>What's missing? <span style="font-weight:400;text-transform:none;letter-spacing:0">(B &amp; C only)</span></th>
+          <th>Next steps</th>
+          <th class="col-del" aria-label="Remove"></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="tally">
+    <div class="stat a"><div class="label">How many A's</div><div class="value" id="countA">0</div></div>
+    <div class="stat b"><div class="label">How many B's</div><div class="value" id="countB">0</div></div>
+    <div class="stat c"><div class="label">How many C's</div><div class="value" id="countC">0</div></div>
+    <div class="stat pct"><div class="label">% A Players</div><div class="value" id="pct">—</div><div class="bar"><i id="pctBar"></i></div></div>
+  </div>
+
+  <footer class="note">Graded on the last 90 days. Every B and C needs a next step, not just a grade.</footer>
+</div>
+
+<script>
+(function () {
+  const KEY = "rsg-roster-grading-v2";
+  const rowsEl = document.getElementById("rows");
+  const deptField = document.getElementById("deptField");
+  const tlField = document.getElementById("tlField");
+  const STARTING_ROWS = 8;
+
+  function blank() { return { name: "", role: "", grade: "", missing: "", next: "" }; }
+  function freshState() { return { dept: "", tl: "", rows: Array.from({ length: STARTING_ROWS }, () => blank()) }; }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+
+  let state = load();
+  // migrate old array-only format, or start fresh
+  if (Array.isArray(state)) state = { dept: "", tl: "", rows: state };
+  if (!state || !Array.isArray(state.rows) || state.rows.length === 0) state = freshState();
+
+  let data = state.rows; // rows alias, kept for readability below
+  deptField.value = state.dept || "";
+  tlField.value = state.tl || "";
+
+  function save() { try { state.rows = data; localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  deptField.addEventListener("input", () => { state.dept = deptField.value; save(); });
+  tlField.addEventListener("input", () => { state.tl = tlField.value; save(); });
+
+  function autoGrow(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+
+  function render() {
+    rowsEl.innerHTML = "";
+    data.forEach((row, i) => {
+      const tr = document.createElement("tr");
+
+      // number
+      const num = document.createElement("td");
+      num.className = "col-num";
+      num.textContent = i + 1;
+      tr.appendChild(num);
+
+      // name
+      tr.appendChild(inputCell(row, "name", "Team member", i));
+      // role
+      tr.appendChild(inputCell(row, "role", "Role", i));
+
+      // grade
+      const gTd = document.createElement("td");
+      gTd.className = "col-grade";
+      const grades = document.createElement("div");
+      grades.className = "grades";
+      ["A", "B", "C"].forEach(g => {
+        const b = document.createElement("button");
+        b.className = "grade";
+        b.dataset.g = g;
+        b.textContent = g;
+        b.type = "button";
+        b.setAttribute("aria-pressed", row.grade === g ? "true" : "false");
+        b.setAttribute("aria-label", "Grade " + g);
+        b.addEventListener("click", () => {
+          row.grade = row.grade === g ? "" : g;
+          save(); render();
+        });
+        grades.appendChild(b);
+      });
+      gTd.appendChild(grades);
+      tr.appendChild(gTd);
+
+      // missing (disabled for A or ungraded)
+      const missTd = textareaCell(row, "missing", "What they're lacking…", i);
+      const locked = row.grade === "A" || row.grade === "";
+      if (locked) {
+        missTd.classList.add("disabled-cell");
+        missTd.title = row.grade === "A" ? "A players — nothing missing" : "Assign a B or C first";
+      }
+      tr.appendChild(missTd);
+
+      // next steps
+      tr.appendChild(textareaCell(row, "next", "Next step…", i));
+
+      // delete
+      const dTd = document.createElement("td");
+      dTd.className = "col-del";
+      const del = document.createElement("button");
+      del.className = "del-btn";
+      del.type = "button";
+      del.innerHTML = "&times;";
+      del.title = "Remove this row";
+      del.setAttribute("aria-label", "Remove row " + (i + 1));
+      del.addEventListener("click", () => { data.splice(i, 1); if(data.length===0) data.push(blank()); save(); render(); });
+      dTd.appendChild(del);
+      tr.appendChild(dTd);
+
+      rowsEl.appendChild(tr);
+    });
+    updateTally();
+    // grow textareas after they're in the DOM
+    rowsEl.querySelectorAll("textarea.cell").forEach(autoGrow);
+  }
+
+  function inputCell(row, field, ph, i) {
+    const td = document.createElement("td");
+    const inp = document.createElement("input");
+    inp.className = "cell";
+    inp.type = "text";
+    inp.placeholder = ph;
+    inp.value = row[field] || "";
+    inp.addEventListener("input", () => { row[field] = inp.value; save(); });
+    td.appendChild(inp);
+    return td;
+  }
+
+  function textareaCell(row, field, ph, i) {
+    const td = document.createElement("td");
+    const ta = document.createElement("textarea");
+    ta.className = "cell";
+    ta.placeholder = ph;
+    ta.rows = 1;
+    ta.value = row[field] || "";
+    ta.addEventListener("input", () => { row[field] = ta.value; autoGrow(ta); save(); });
+    td.appendChild(ta);
+    return td;
+  }
+
+  function updateTally() {
+    const a = data.filter(r => r.grade === "A").length;
+    const b = data.filter(r => r.grade === "B").length;
+    const c = data.filter(r => r.grade === "C").length;
+    const graded = a + b + c;
+    document.getElementById("countA").textContent = a;
+    document.getElementById("countB").textContent = b;
+    document.getElementById("countC").textContent = c;
+    const pctEl = document.getElementById("pct");
+    const bar = document.getElementById("pctBar");
+    if (graded === 0) { pctEl.textContent = "—"; bar.style.width = "0%"; }
+    else {
+      const p = Math.round((a / graded) * 100);
+      pctEl.textContent = p + "%";
+      bar.style.width = p + "%";
+    }
+  }
+
+  document.getElementById("addRow").addEventListener("click", () => {
+    data.push(blank()); save(); render();
+    const last = rowsEl.querySelector("tr:last-child input.cell");
+    if (last) last.focus();
+  });
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    if (confirm("Clear the entire roster? This can't be undone.")) {
+      data = Array.from({ length: STARTING_ROWS }, () => blank());
+      save(); render();
+    }
+  });
+
+  document.getElementById("csvBtn").addEventListener("click", exportCSV);
+
+  function csvCell(v) {
+    v = (v == null ? "" : String(v));
+    return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function exportCSV() {
+    const a = data.filter(r => r.grade === "A").length;
+    const b = data.filter(r => r.grade === "B").length;
+    const c = data.filter(r => r.grade === "C").length;
+    const graded = a + b + c;
+    const pct = graded ? Math.round((a / graded) * 100) + "%" : "";
+    const lines = [];
+    lines.push(["Department", state.dept].map(csvCell).join(","));
+    lines.push(["Team Lead", state.tl].map(csvCell).join(","));
+    lines.push(["A count", a].join(","));
+    lines.push(["B count", b].join(","));
+    lines.push(["C count", c].join(","));
+    lines.push(["% A Players", pct].map(csvCell).join(","));
+    lines.push("");
+    lines.push(["#", "Name", "Role", "Grade", "What's missing (B & C)", "Next steps"].map(csvCell).join(","));
+    data.forEach((r, i) => {
+      if (!r.name && !r.role && !r.grade && !r.missing && !r.next) return; // skip empty rows
+      lines.push([i + 1, r.name, r.role, r.grade, r.missing, r.next].map(csvCell).join(","));
+    });
+    const csv = "﻿" + lines.join("\r\n"); // BOM for Excel
+    const slug = (state.dept || "roster").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "roster";
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "roster-grading-" + slug + ".csv";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  render();
+})();
+</script>
